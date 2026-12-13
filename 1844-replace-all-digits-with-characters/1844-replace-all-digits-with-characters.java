@@ -1,7 +1,7 @@
 class Solution {
     public String replaceDigits(String s) {
         StringBuilder sb = new StringBuilder();
-        char prev = ' ';
+        char prev = '\0';
         for(char ch : s.toCharArray()){
             if(Character.isLetter(ch)){
                 sb.append(ch);
