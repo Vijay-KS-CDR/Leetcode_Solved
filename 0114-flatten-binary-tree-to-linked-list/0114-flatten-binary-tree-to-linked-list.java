@@ -14,7 +14,7 @@
  * }
  */
 class Solution {
-    TreeNode prev;
+    /*TreeNode prev;
     void solve(TreeNode root){
         if(root==null) return ;
         solve(root.right);
@@ -22,9 +22,21 @@ class Solution {
         root.right = prev;
         root.left = null;
         prev = root;
+    }*/
+    void solve(TreeNode root, ArrayList<TreeNode>lst){
+        if(root == null) return;
+        lst.add(root);
+        solve(root.left,lst);
+        solve(root.right,lst);
     }
     public void flatten(TreeNode root) {
-        prev = null;
-        solve(root);
+        //prev = null;
+        ArrayList<TreeNode> lst = new ArrayList<>();
+        solve(root,lst);
+        for(int i=1;i<lst.size();i++){
+            root.left = null;
+            root.right = lst.get(i);
+            root = root.right;
+        }
     }
 }
