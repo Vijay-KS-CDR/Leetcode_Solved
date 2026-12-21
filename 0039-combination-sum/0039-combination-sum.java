@@ -1,31 +1,22 @@
 class Solution {
-    HashSet<ArrayList<Integer>>set=new HashSet<>();
-    List<List<Integer>> lst=new ArrayList<>();
-    void combination(int arr[],int target,int idx,ArrayList<Integer> cur){
-            if(target==0){
-                set.add(new ArrayList<>(cur));
+    List<List<Integer>> lst =  new ArrayList<>();
+    public void finder(int arr[],int target,ArrayList<Integer> temp,int sum,int idx){
+    
+        if(sum==target){
+            lst.add(new ArrayList<>(temp));
             return;
-            }
-            if(target<0 || idx==arr.length){
-                return;
-            }
+        }
 
-        //take 
-        cur.add(arr[idx]);
-        combination(arr,target-arr[idx],idx,cur);
+        if(idx>=arr.length || sum > target) return;
 
-        cur.remove(cur.size()-1);
-
-        combination(arr,target,idx+1,cur);
-
-
+        //take
+        temp.add(arr[idx]);
+        finder(arr,target,temp,sum+arr[idx],idx);
+        temp.remove(Integer.valueOf(arr[idx]));
+        finder(arr,target,temp,sum,idx+1);
     }
     public List<List<Integer>> combinationSum(int[] candidates, int target) {
-        Arrays.sort(candidates);
-        combination(candidates,target,0,new ArrayList<>());
-        for(ArrayList<Integer> s:set){
-            lst.add(s);
-        }
+        finder(candidates,target,new ArrayList<>(),0,0);
         return lst;
     }
 }
