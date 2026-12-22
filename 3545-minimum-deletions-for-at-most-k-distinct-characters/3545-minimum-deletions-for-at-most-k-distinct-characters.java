@@ -8,14 +8,13 @@ class Solution {
         if(map.size()<=k){
             return 0;
         }
-        List<Integer> lst = new ArrayList(map.values());
-        Collections.sort(lst,Collections.reverseOrder());
-        for(int i:lst){
-            if(k<=0){
-                deletions+=i;
-            }else{
-                k--;
-            }
+        Queue<Integer> q = new PriorityQueue<>();
+        for(int i:map.values()){
+            q.add(i);
+        }
+        int rem = map.size()-k;
+        while(rem-->0){
+            deletions += q.poll();
         }
         return deletions;
     }
