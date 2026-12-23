@@ -1,16 +1,13 @@
 class Solution {
     public int removeDuplicates(int[] nums) {
-        Stack<Integer> stk = new Stack<>();
         int k = 0;
-        for(int i:nums){
-            if(stk.isEmpty()||stk.peek()!=i){
-                stk.push(i);
-            }
+        for(int i=0;i<nums.length;i++){
+           nums[k]=nums[i];
+           k++;
+           while(i<nums.length-1 && nums[i]==nums[i+1]){
+                i++;
+           }
         }
-        k=stk.size();
-        for(int i=stk.size()-1;i>=0;i--){
-            nums[i]=stk.pop();
-        }
-       return k;
+        return k;
     }
 }
