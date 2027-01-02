@@ -1,22 +1,14 @@
 class Solution {
     public int secondHighest(String s) {
-        HashSet<Integer> set = new HashSet<>();
-        for(char ch:s.toCharArray()){
-            if(Character.isDigit(ch)){
-                set.add(ch-'0');
+        int first = -1;
+        for(int i=9;i>=0;i--){
+            if(first == -1 && s.contains(String.valueOf(i))){
+                first = i;
+            }
+            else if(first != i && s.contains(String.valueOf(i))){
+                return i;
             }
         }
-        int sec = Integer.MIN_VALUE;
-        int fir = Integer.MIN_VALUE;
-        for(int a: set){
-            if(a>fir){
-                sec=fir;
-                fir = a;
-            }
-            else if(a>sec){
-                sec = a;
-            }
-        }
-        return (sec == Integer.MIN_VALUE)? -1: sec;
+        return -1;
     }
 }
